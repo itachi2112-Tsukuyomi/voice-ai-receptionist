@@ -1,0 +1,17 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/google.json
+    volumes:
+      - ./secrets/google.json:/secrets/google.json:ro
+      # Claude credentials from `ant auth login` on the host (skip if you set ANTHROPIC_API_KEY in .env)
+      - ${HOME}/.config/anthropic:/root/.config/anthropic:ro
+    ports: ["8000:8000"]
+    depends_on: [redis]

@@ -1,0 +1,34 @@
+[project]
+name = "voice-ai-receptionist"
+version = "0.1.0"
+description = "Real-time Hindi/English voice agent that books, reschedules and cancels clinic appointments over the phone."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.22",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "websockets>=14",
+    "twilio>=9",
+    "redis>=5",
+    "google-api-python-client>=2.130",
+    "google-auth>=2.30",
+    "google-cloud-texttospeech>=2.16",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "fakeredis>=2.23", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

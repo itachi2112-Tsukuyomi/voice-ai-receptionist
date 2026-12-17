@@ -1,0 +1,18 @@
+{
+  "name": "Sunrise Family Clinic",
+  "doctor": "Dr. Kavita Rao",
+  "address": "2nd Floor, 14 MG Road, Pune",
+  "timezone": "Asia/Kolkata",
+  "appointment_minutes": 15,
+  "booking_window_days": 30,
+  "hours": {
+    "mon": [["10:00", "13:00"], ["17:00", "20:00"]],
+    "tue": [["10:00", "13:00"], ["17:00", "20:00"]],
+    "wed": [["10:00", "13:00"], ["17:00", "20:00"]],
+    "thu": [["10:00", "13:00"], ["17:00", "20:00"]],
+    "fri": [["10:00", "13:00"], ["17:00", "20:00"]],
+    "sat": [["10:00", "14:00"]],
+    "sun": []
+  },
+  "services": ["General consultation", "Follow-up visit", "Vaccination", "Health check-up"]
+}
