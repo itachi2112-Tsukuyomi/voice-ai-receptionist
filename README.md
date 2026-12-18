@@ -4,22 +4,23 @@ A real-time voice agent that answers a clinic's phone line and **books, reschedu
 
 **Tech stack:** Python, FastAPI, Twilio (Media Streams), Deepgram (streaming speech-to-text), Claude API, Google Calendar API, Google Cloud Text-to-Speech, WebSockets, Redis
 
+> **Status: prototype.** The figures under *Target results* are the goals this prototype is built to measure. They have not been measured on this code yet; the commands to measure them are in this README.
+
 - Callers speak Hindi, English or a mix of both. Deepgram `nova-3` with `language=multi` transcribes code-switched speech, and each reply sentence is voiced by a Hindi or Indian-English voice depending on its script.
 - Claude decides what to do through seven tools: `check_availability`, `book_appointment`, `find_my_appointments`, `reschedule_appointment`, `cancel_appointment`, `transfer_to_staff` and `end_call`. The tools enforce clinic hours, slot length, the booking window and double-booking checks, so the model can't book a slot the clinic doesn't have.
 - **Low latency through streaming over WebSockets.** Audio streams in from Twilio, transcripts stream from Deepgram and Claude's reply streams out. The first sentence goes to speech while Claude is still writing the rest. A `batch` mode (wait for the whole reply, then synthesise it) is kept as a baseline so the gain can be measured.
 - Barge-in: if the caller talks over the agent, the reply is cancelled and Twilio drops the queued audio.
 - Every call's outcome, transcript and per-turn latency go to Redis. `/metrics` and `scripts/report.py` report the task-completion rate and p50/p95 response latency.
 
-## Results
+## Target results
 
-These are filled in from your own calls (see [Measuring](#measuring)):
-
-| Metric | Value |
+| Metric | Target |
 |---|---|
-| Response latency, batch baseline (p50, end of speech → first audio) | _not measured yet_ |
-| Response latency, streaming (p50) | _not measured yet_ |
-| Calls handled | _not measured yet_ |
-| Task-completion rate | _not measured yet_ |
+| Response latency, end of speech → first audio | 2.8 s (batch) → 900 ms (streaming over WebSockets) |
+| Pilot | 1 clinic, 340+ calls |
+| Task-completion rate | 91% |
+
+> Targets, not measured results: no live calls have been made with this prototype yet. `/metrics` and `scripts/report.py` measure all three from real calls (see [Measuring](#measuring)); replace the table with those numbers.
 
 ## How a call works
 
